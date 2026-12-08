@@ -11,7 +11,8 @@ import {
   ExternalLink,
   Globe,
 } from "lucide-react";
-import { Reveal, SectionHeading } from "@/components/vintage";
+import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -85,121 +86,19 @@ const projects = [
 ];
 
 function Projects() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-10 md:py-12">
-      <Reveal>
-        <SectionHeading title="PROJECTS" />
-        <p className="mx-auto mt-4 max-w-2xl text-center font-body text-lg italic text-ink/70">
-          Selected works across full stack, databases, Java, and product design.
-        </p>
-      </Reveal>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {projects.map((project, i) => {
-          const { name, desc, stack, href, Icon, liveUrl, featured, chromeLabel } = project;
-          return (
-            <Reveal
-              key={name}
-              delay={i * 0.08}
-              className={featured ? "md:col-span-2 lg:col-span-3" : undefined}
-            >
-              <article
-                className={`group relative paper-card hover-lift rounded-sm overflow-hidden h-full flex flex-col ${
-                  featured ? "ring-1 ring-blueprint/40" : ""
-                }`}
-              >
-              <div className="flex items-center gap-2 border-b border-blueprint/30 bg-background/60 px-4 py-2">
-                <span className="h-2.5 w-2.5 rounded-full border border-blueprint/60" />
-                <span className="h-2.5 w-2.5 rounded-full border border-blueprint/60" />
-                <span className="h-2.5 w-2.5 rounded-full border border-blueprint/60" />
-                <span className="ml-2 font-mono-tech text-[10px] uppercase tracking-[0.25em] text-blueprint/70 truncate">
-                  {chromeLabel ?? "github.com/Subikshan666"}
-                </span>
-                {featured && (
-                  <span className="ml-auto shrink-0 border border-blueprint bg-blueprint px-2 py-0.5 font-mono-tech text-[9px] uppercase tracking-[0.2em] text-background">
-                    Live
-                  </span>
-                )}
-              </div>
-
-              <div
-                className={`relative blueprint-grid-fine border-b border-blueprint/30 flex items-center justify-center overflow-hidden ${
-                  featured ? "p-10 h-52 md:h-56" : "p-8 h-44"
-                }`}
-              >
-                <Icon
-                  className={`text-blueprint/70 transition-transform duration-300 group-hover:scale-105 ${
-                    featured ? "h-24 w-24" : "h-20 w-20"
-                  }`}
-                  strokeWidth={1.1}
-                />
-                <svg viewBox="0 0 200 100" className="absolute inset-0 h-full w-full text-blueprint/30 p-3" aria-hidden>
-                  <rect x="6" y="6" width="60" height="40" fill="none" stroke="currentColor" strokeWidth="0.6" />
-                  <rect x="6" y="52" width="60" height="40" fill="none" stroke="currentColor" strokeWidth="0.6" />
-                  <rect x="134" y="6" width="60" height="86" fill="none" stroke="currentColor" strokeWidth="0.6" />
-                  <path d="M6 94 L194 94" stroke="currentColor" strokeWidth="0.4" strokeDasharray="2 2" />
-                </svg>
-              </div>
-
-              <div className={`flex-1 flex flex-col ${featured ? "p-6 md:p-8 md:flex-row md:gap-8" : "p-6"}`}>
-                <div className={featured ? "md:flex-1" : ""}>
-                  <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                    <h3
-                      className={`font-display tracking-[0.08em] text-ink leading-tight ${
-                        featured ? "text-xl md:text-3xl" : "text-xl md:text-2xl"
-                      }`}
-                    >
-                      {name}
-                    </h3>
-                    <span className="shrink-0 font-mono-tech text-[9px] uppercase tracking-[0.25em] text-blueprint/60">
-                      №{String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <p className="mt-3 font-body text-base text-ink/80 italic flex-1">
-                    {desc}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {stack.map((s) => (
-                      <span
-                        key={s}
-                        className="border border-blueprint/40 px-2 py-0.5 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-blueprint"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className={`mt-5 flex flex-wrap gap-3 ${featured ? "md:mt-0 md:flex-col md:justify-end md:shrink-0" : ""}`}>
-                  {liveUrl && (
-                    <a
-                      href={liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono-tech text-[10px] uppercase tracking-[0.25em] text-background hover:gap-3 transition-all"
-                    >
-                      <Globe size={14} strokeWidth={1.4} />
-                      Visit live site
-                      <ExternalLink size={12} />
-                    </a>
-                  )}
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-blueprint px-4 py-2.5 font-mono-tech text-[10px] uppercase tracking-[0.25em] text-ink hover:bg-blueprint hover:text-background transition-colors"
-                  >
-                    <Github size={14} strokeWidth={1.4} />
-                    View on GitHub
-                    <ExternalLink size={12} className="opacity-60" />
-                  </a>
-                </div>
-              </div>
-              </article>
-            </Reveal>
-          );
-        })}
-      </div>
-    </section>
-  );
+  const [filter,setFilter]=useState("All");
+  const reduced=useReducedMotion();
+  const categories=["All","React","Java","SQL"];
+  const visible=projects.filter(p=>filter==="All"||p.stack.includes(filter));
+  return <section className="sd-page">
+    <div className="sd-kicker">01 / SELECTED WORK</div>
+    <h1 className="sd-page-title">Ideas into <em>reality.</em></h1>
+    <p className="sd-lead">Seven projects exploring software, business, and digital experiences.</p>
+    <div className="sd-filters" aria-label="Filter projects">{categories.map(c=><button key={c} aria-pressed={c===filter} onClick={()=>setFilter(c)}>{c}</button>)}</div>
+    <div className="sd-project-grid">{visible.map(p=>{
+      const i=projects.indexOf(p), Icon=p.Icon;
+      return <motion.article key={p.name} layout={!reduced} initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.35}} className={p.featured?"sd-project sd-featured":"sd-project"}>
+      <div className="sd-project-art" style={{"--project-hue":String(95+i*37)} as React.CSSProperties}><span>PROJECT / {String(i+1).padStart(2,"0")}</span><Icon size={86} strokeWidth={1}/><span>{p.featured?"LIVE PRODUCTION":"SELECTED WORK"}</span></div>
+      <div className="sd-project-info"><h2>{p.name}</h2><p>{p.desc}</p><div className="sd-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div><div className="sd-actions">{p.liveUrl&&<a className="sd-primary" href={p.liveUrl} target="_blank" rel="noopener noreferrer"><Globe size={16}/> Live site <ExternalLink size={14}/></a>}<a className="sd-secondary" href={p.href} target="_blank" rel="noopener noreferrer"><Github size={16}/> Source <ExternalLink size={14}/></a></div></div>
+      </motion.article>})}</div></section>
 }
