@@ -3,7 +3,7 @@ import {
   FileCode, Palette, Braces, Atom, Server, Database, Coffee,
   GitBranch, Box, Container, Cloud, Figma, Terminal, Code2,
 } from "lucide-react";
-import { BlueprintFrame, Reveal, SectionHeading, StaggerGrid, StaggerItem } from "@/components/vintage";
+import { Reveal, StaggerGrid, StaggerItem } from "@/components/vintage";
 
 export const Route = createFileRoute("/skills")({
   head: () => ({
@@ -34,36 +34,7 @@ const skills = [
   { name: "VS Code", Icon: Terminal, group: "Tools" },
 ];
 
-function Skills() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-14 md:py-16">
-      <Reveal>
-        <SectionHeading title="SKILLS & TECHNOLOGIES" />
-        <p className="mx-auto mt-4 max-w-2xl text-center font-body text-lg italic text-ink/70">
-          Technologies and tools I use to design and ship software.
-        </p>
-      </Reveal>
-
-      <StaggerGrid className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-        {skills.map(({ name, Icon, group }, i) => (
-          <StaggerItem key={name}>
-            <div className="group relative paper-card hover-lift rounded-sm p-5 text-center">
-              <div className="absolute top-1.5 left-1.5 font-mono-tech text-[8px] uppercase tracking-[0.2em] text-blueprint/50">
-                №{String(i + 1).padStart(2, "0")}
-              </div>
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-sm border border-blueprint/40 bg-background/50 blueprint-grid-fine transition-transform duration-300 group-hover:scale-105">
-                <Icon className="h-8 w-8 text-ink" strokeWidth={1.3} />
-              </div>
-              <div className="mt-4 font-display text-lg tracking-[0.15em] text-ink">
-                {name.toUpperCase()}
-              </div>
-              <div className="font-mono-tech text-[9px] uppercase tracking-[0.25em] text-blueprint/70">
-                {group}
-              </div>
-            </div>
-          </StaggerItem>
-        ))}
-      </StaggerGrid>
-    </section>
-  );
+function Skills(){
+ const groups=[...new Set(skills.map(s=>s.group))];
+ return <section className="sd-page"><div className="sd-kicker">03 / TOOLKIT</div><h1 className="sd-page-title">Tools of the <em>trade.</em></h1><p className="sd-lead">Technologies I use to design, build and ship software.</p>{groups.map(group=><Reveal key={group}><div className="sd-skill-group"><h2>{group}</h2><StaggerGrid className="sd-skill-grid">{skills.filter(s=>s.group===group).map(({name,Icon})=><StaggerItem key={name}><div className="sd-skill"><Icon size={32} strokeWidth={1.4}/><strong>{name}</strong></div></StaggerItem>)}</StaggerGrid></div></Reveal>)}</section>
 }
