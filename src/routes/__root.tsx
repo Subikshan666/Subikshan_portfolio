@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -95,12 +97,26 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+function Intro() {
+  const [show,setShow]=useState(false);
+  const reduced=useReducedMotion();
+  useEffect(()=>{
+    if(reduced || sessionStorage.getItem("sd-intro")) return;
+    sessionStorage.setItem("sd-intro","1");
+    setShow(true);
+    const timer=window.setTimeout(()=>setShow(false),1300);
+    return ()=>window.clearTimeout(timer);
+  },[reduced]);
+  return <AnimatePresence>{show&&<motion.div aria-hidden="true" className="sd-preloader" exit={{y:"-100%"}} transition={{duration:.55,ease:[.76,0,.24,1]}} onClick={()=>setShow(false)}><motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.5}}>SD<span>.</span><small>SUBIKSHAN D / PORTFOLIO</small></motion.div></motion.div>}</AnimatePresence>;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
 
       <div className="relative z-10 flex min-h-screen flex-col">
+        <Intro />
         <Nav />
         <main className="flex-1">
           <PageTransition>
