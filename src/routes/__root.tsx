@@ -11,8 +11,8 @@ import {
 import appCss from "../styles.css?url";
 import { Nav, Footer } from "@/components/nav";
 import { ContactPhone } from "@/components/contact-phone";
-import { VintageAtmosphere, PageTransition } from "@/components/vintage";
-import { ScrollTireTrack } from "@/components/scroll-track";
+import { PageTransition } from "@/components/vintage";
+
 
 
 function NotFoundComponent() {
@@ -58,10 +58,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Subikshan D — Full Stack Developer · DevOps · UI/UX" },
-      { name: "description", content: "A cinematic blueprint portfolio of Subikshan D — Full Stack Developer, DevOps Engineer, and UI/UX Designer." },
+      { name: "description", content: "An interactive portfolio of Subikshan D — Full Stack Developer, DevOps Engineer, and UI/UX Designer." },
       { name: "author", content: "Subikshan D" },
       { property: "og:title", content: "Subikshan D — Portfolio" },
-      { property: "og:description", content: "Cinematic vintage blueprint portfolio." },
+      { property: "og:description", content: "Developer and creative technologist portfolio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -99,7 +99,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <VintageAtmosphere />
+
       <div className="relative z-10 flex min-h-screen flex-col">
         <Nav />
         <main className="flex-1">
@@ -109,7 +109,7 @@ function RootComponent() {
         </main>
         <Footer />
         <ContactPhone />
-        <ScrollTireTrack />
+
       </div>
     </QueryClientProvider>
   );
