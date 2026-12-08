@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, GraduationCap } from "lucide-react";
-import desk from "@/assets/desk-sketch.jpg";
-import { BlueprintFrame, Reveal, SectionHeading } from "@/components/vintage";
+import portrait from "@/assets/profile.jpeg";
+import { Reveal } from "@/components/vintage";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -15,61 +15,6 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
-function About() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-14 md:py-16">
-      <Reveal>
-        <SectionHeading title="ABOUT ME" />
-      </Reveal>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <Reveal className="lg:col-span-7">
-          <BlueprintFrame className="p-8 md:p-12">
-            <p className="font-body text-xl md:text-2xl leading-relaxed text-ink/90">
-              I am an Information Technology student passionate about creating
-              impactful digital products and solving real-world problems through
-              technology. I enjoy working on full stack applications, DevOps
-              workflows, UI/UX systems, and AI-powered solutions.
-            </p>
-            <div className="my-8 h-px bg-blueprint/20" />
-            <p className="font-body text-lg md:text-xl leading-relaxed text-ink/80 italic">
-              I continuously explore modern technologies and improve my
-              development, deployment, and design skills through projects and
-              hands-on learning.
-            </p>
-
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="border-l-2 border-blueprint/50 pl-4">
-                <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.3em] text-blueprint/70">
-                  <MapPin size={12} /> Home Location
-                </div>
-                <div className="mt-2 font-display text-2xl text-ink">NAMAKKAL</div>
-                <div className="font-mono-tech text-xs text-ink/70">Tamil Nadu · India</div>
-              </div>
-              <div className="border-l-2 border-blueprint/50 pl-4">
-                <div className="flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.3em] text-blueprint/70">
-                  <GraduationCap size={12} /> Education Location
-                </div>
-                <div className="mt-2 font-display text-2xl text-ink">ERODE</div>
-                <div className="font-mono-tech text-xs text-ink/70">Tamil Nadu · India</div>
-              </div>
-            </div>
-          </BlueprintFrame>
-        </Reveal>
-
-        <Reveal delay={0.2} className="lg:col-span-5">
-          <BlueprintFrame className="p-3">
-            <img
-              src={desk}
-              alt="Vintage engraved sketch of a developer's desk with lamp, monitor, and blueprint papers"
-              width={1024}
-              height={768}
-              loading="lazy"
-              className="w-full h-auto"
-            />
-          </BlueprintFrame>
-        </Reveal>
-      </div>
-    </section>
-  );
+function About(){
+ return <section className="sd-page"><div className="sd-kicker">02 / ABOUT</div><h1 className="sd-page-title">A curious <em>mind.</em></h1><div className="sd-split"><Reveal><img className="sd-portrait" src={portrait} alt="Subikshan D"/></Reveal><Reveal><p className="sd-lead">I am an Information Technology student passionate about creating impactful digital products and solving real-world problems through technology.</p><p className="sd-copy">I enjoy working on full stack applications, DevOps workflows, UI/UX systems, and AI-powered solutions. I continuously explore modern technologies and improve my development, deployment, and design skills through projects and hands-on learning.</p><div className="sd-detail"><MapPin/> Namakkal, Tamil Nadu, India</div><div className="sd-detail"><GraduationCap/> Erode, Tamil Nadu, India</div></Reveal></div></section>
 }
