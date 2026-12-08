@@ -1,138 +1,53 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { Code2, Rocket, Cloud, Palette, ArrowRight } from "lucide-react";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { ArrowUpRight, ArrowDown, Code2, Cloud, Palette } from "lucide-react";
 import portrait from "@/assets/profile.jpeg";
-import {
-
-
-  BlueprintFrame,
-  Reveal,
-  AnimatedDisplayTitle,
-  FloatingFrame,
-  StaggerGrid,
-  StaggerItem,
-  ScrollCue,
-} from "@/components/vintage";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Subikshan D — Cinematic Blueprint Portfolio" },
-      { name: "description", content: "Welcome to the portfolio of Subikshan D. Full Stack Developer, DevOps Engineer, UI/UX Designer building modern digital experiences." },
-      { property: "og:title", content: "Subikshan D — Portfolio" },
-      { property: "og:description", content: "A cinematic vintage blueprint portfolio." },
-    ],
-  }),
-  component: Hero,
+  head: () => ({ meta: [{ title: "Subikshan D — Developer & Creative Technologist" }, { name: "description", content: "Full Stack Developer, DevOps Engineer and UI/UX Designer." }] }),
+  component: Home,
 });
 
-const pillars = [
-  { icon: Code2, label: "CODE" },
-  { icon: Rocket, label: "BUILD" },
-  { icon: Cloud, label: "DEPLOY" },
-  { icon: Palette, label: "DESIGN" },
-];
+const roles = ["Full Stack Developer", "DevOps Engineer", "UI/UX Designer"];
+const doors = [
+  { label: "Development", number: "01", color: "#a95739", icon: Code2, to: "/projects" },
+  { label: "DevOps", number: "02", color: "#536c83", icon: Cloud, to: "/skills" },
+  { label: "Design", number: "03", color: "#657b55", icon: Palette, to: "/skills" },
+] as const;
 
-function Hero() {
+function Home() {
+  const reduced = useReducedMotion();
+  const [role, setRole] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  useEffect(() => {
+    if (reduced) return;
+    const timer = window.setInterval(() => setRole(i => (i + 1) % roles.length), 2800);
+    return () => window.clearInterval(timer);
+  }, [reduced]);
   return (
-    <section className="relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6 pt-6 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 relative">
-            <Reveal variant="fade">
-              <div className="font-mono-tech text-xs uppercase tracking-[0.4em] text-blueprint/80">
-                — Welcome to my portfolio —
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.08} variant="up">
-              <AnimatedDisplayTitle
-                text="SUBIKSHAN D"
-                className="mt-4 font-display text-[clamp(2.2rem,5.5vw,4.5rem)] leading-[0.95] text-ink whitespace-nowrap vintage-text"
-              />
-            </Reveal>
-
-            <Reveal delay={0.15} variant="left">
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tech text-xs uppercase tracking-[0.3em] text-blueprint">
-                <span>Full Stack Developer</span>
-                <span className="text-blueprint/40">✦</span>
-                <span>DevOps Engineer</span>
-                <span className="text-blueprint/40">✦</span>
-                <span>UI/UX Designer</span>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.22} variant="up">
-              <p className="mt-6 max-w-xl font-body text-xl md:text-2xl leading-relaxed text-ink/85 italic">
-                “I build digital experiences through code, creativity, and
-                continuous learning. Passionate about full stack development,
-                DevOps, AI technologies, and innovative software solutions.”
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.3} variant="up">
-              <StaggerGrid className="mt-8 grid grid-cols-4 max-w-md gap-3">
-                {pillars.map(({ icon: Icon, label }) => (
-                  <StaggerItem key={label}>
-                    <div className="paper-card hover-lift rounded-sm p-3 text-center">
-                      <Icon className="mx-auto h-6 w-6 text-blueprint" strokeWidth={1.4} />
-                      <div className="mt-2 font-mono-tech text-[9px] uppercase tracking-[0.25em] text-ink/80">
-                        {label}
-                      </div>
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerGrid>
-            </Reveal>
-
-            <Reveal delay={0.38} variant="up">
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  to="/projects"
-                  className="group inline-flex items-center gap-2 border border-ink bg-ink px-7 py-3 font-mono-tech text-xs uppercase tracking-[0.3em] text-background transition-all hover:gap-3"
-                >
-                  View the Works
-                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 border border-blueprint px-7 py-3 font-mono-tech text-xs uppercase tracking-[0.3em] text-ink hover:bg-blueprint hover:text-background transition-colors"
-                >
-                  Get in Touch
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.15} variant="right" className="lg:col-span-5 w-full max-w-[440px] sm:max-w-[480px] mx-auto lg:max-w-none lg:mx-0">
-            <FloatingFrame>
-              <BlueprintFrame className="p-2">
-                <div className="relative overflow-hidden">
-                  <img
-                    src={portrait}
-                    alt="Engraved sketch portrait of Subikshan D coding"
-                    width={1280}
-                    height={1280}
-                    className="w-full aspect-square object-cover"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-blueprint/10 via-transparent to-transparent" />
-                </div>
-              </BlueprintFrame>
-            </FloatingFrame>
-            <p className="mt-3 text-center font-body italic text-base text-ink/70">
-              “Building ideas into real products.”
-            </p>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.5} variant="fade">
-          <div className="mt-10">
-            <ScrollCue />
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <div className="sd-home">
+      <section className="sd-hero">
+        <div className="sd-kicker"><span className="sd-dot" /> INDEPENDENT PORTFOLIO / INDIA</div>
+        <motion.div initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.8 }}>
+          <h1>Making ideas<br /> <em>work.</em></h1>
+          <div className="sd-intro"><span>HI, I'M SUBIKSHAN D.</span>
+          <div className="sd-role"><AnimatePresence mode="wait"><motion.span key={role} initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.25 }}>{roles[role]}</motion.span></AnimatePresence></div></div>
+          <p>I build digital experiences through code, creativity and continuous learning.</p>
+          <div className="sd-actions"><Link to="/projects" className="sd-primary">Explore my work <ArrowUpRight size={18}/></Link><Link to="/contact" className="sd-secondary">Get in touch <ArrowUpRight size={18}/></Link></div>
+        </motion.div>
+        <a href="#explore" className="sd-scroll">SCROLL TO EXPLORE <ArrowDown size={16}/></a>
+      </section>
+      <section id="explore" className="sd-section">
+        <div className="sd-kicker">01 / EXPLORE</div><h2>Every door.<br/><em>A new possibility.</em></h2>
+        <p>Choose a door to discover what I build, deploy and design.</p>
+        <div className="sd-doors">{doors.map(({label,number,color,icon:Icon,to}) => <Link key={label} to={to} className="sd-door-link"><div className="sd-door-frame"><div className="sd-door-inside"><Icon size={50}/><span>EXPLORE <ArrowUpRight size={16}/></span></div><div className="sd-door" style={{background:color}}><div className="sd-door-panel">{number}</div><div className="sd-door-panel"/><span className="sd-knob"/></div></div><div className="sd-door-label">{label}<ArrowUpRight size={20}/></div></Link>)}</div>
+      </section>
+      <section className="sd-section sd-about"><div><div className="sd-kicker">02 / THE PERSON</div><h2>Curious by<br/><em>nature.</em></h2><p>Information Technology student exploring full stack applications, DevOps workflows, UI/UX systems and AI-powered solutions.</p><Link className="sd-secondary" to="/about">More about me <ArrowUpRight size={18}/></Link></div>
+        <button className="sd-id" onClick={()=>setFlipped(v=>!v)} aria-pressed={flipped} aria-label="Flip profile card"><div className="sd-id-top">SD / ABILITY CARD <span>02</span></div>{flipped ? <div className="sd-id-back"><h3>My toolkit</h3><p>React · Node.js · Python · Java · SQL · Docker · Kubernetes · Figma</p><span>CLICK TO FLIP BACK</span></div> : <><img src={portrait} alt="Subikshan D"/><div className="sd-id-bottom"><strong>SUBIKSHAN D</strong><span>CLICK TO FLIP</span></div></>}</button>
+      </section>
+      <section className="sd-section"><div className="sd-kicker">03 / NEXT CHAPTER</div><h2>Always<br/><em>learning.</em></h2><div className="sd-chapters"><Link to="/journey">My journey <ArrowUpRight/></Link><Link to="/education">Education <ArrowUpRight/></Link><Link to="/skills">Technical toolkit <ArrowUpRight/></Link></div></section>
+      <section className="sd-section sd-end"><div className="sd-kicker">04 / CONTACT</div><h2>Let's make<br/><em>something.</em></h2><Link to="/contact" className="sd-primary">Start a conversation <ArrowUpRight size={18}/></Link></section>
+    </div>
   );
 }
